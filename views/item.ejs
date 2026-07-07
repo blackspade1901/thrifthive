@@ -5,16 +5,16 @@
   <div class="item-detail-info">
     <p class="meta"><%= item.category %> · <%= item.condition %></p>
     <h1><%= item.title %></h1>
-    <p class="price"><%= item.isSold ? 'Sold' : '$' + item.price %></p>
+    <p class="price"><%= item.isSold ? 'SOLD OUT' : '$' + item.price %></p>
     <p><%= item.description %></p>
     <p class="listed-by">Listed by <%= item.listedBy %></p>
 
     <% if (item.isSold) { %>
-      <p class="sold-notice">This item has already been sold.</p>
+      <p class="sold-notice"><i class="fas fa-ban"></i> This item has already been sold.</p>
     <% } else { %>
       <div class="actions">
-        <button class="btn btn-secondary" onclick="addToCart('<%= item.id %>')">Add to cart</button>
-        <button class="btn btn-primary" onclick="buyNow('<%= item.id %>')">Buy now</button>
+        <button class="btn btn-secondary" onclick="addToCart('<%= item.id %>')"><i class="fas fa-cart-plus"></i> Add to cart</button>
+        <button class="btn btn-primary" onclick="buyNow('<%= item.id %>')"><i class="fas fa-bolt"></i> Buy now</button>
       </div>
     <% } %>
   </div>
