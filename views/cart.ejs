@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+
+<h1>Your cart</h1>
+
+<div id="cart-empty-message" class="empty-message" style="display: none;">
+  Your cart is empty. <a href="/">Go find something worth saving.</a>
+</div>
+
+<div id="order-confirmation" style="display: none;"></div>
+
+<div id="cart-content" class="cart-layout" style="display: none;">
+  <div id="cart-list" class="cart-list"></div>
+
+  <div class="checkout-panel">
+    <div class="checkout-total">
+      <span>Total</span>
+      <span id="cart-total">$0</span>
+    </div>
+
+    <form id="checkout-form">
+      <label>Full name
+        <input type="text" name="buyerName" required />
+      </label>
+      <label>Email
+        <input type="email" name="buyerEmail" required />
+      </label>
+      <label>Shipping address
+        <textarea name="shippingAddress" rows="3" required></textarea>
+      </label>
+      <label>Payment method
+        <select name="paymentMethod">
+          <option value="card">Card</option>
+          <option value="paypal">PayPal</option>
+          <option value="cash_on_delivery">Cash on delivery</option>
+        </select>
+      </label>
+
+      <p id="checkout-error" class="error-message" style="display: none;"></p>
+
+      <button type="submit" class="btn btn-primary">Place order</button>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

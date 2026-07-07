@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+<div class="item-detail">
+  <img src="<%= item.imageUrl %>" alt="<%= item.title %>" class="item-detail-image" />
+  <div class="item-detail-info">
+    <p class="meta"><%= item.category %> · <%= item.condition %></p>
+    <h1><%= item.title %></h1>
+    <p class="price"><%= item.isSold ? 'Sold' : '$' + item.price %></p>
+    <p><%= item.description %></p>
+    <p class="listed-by">Listed by <%= item.listedBy %></p>
+
+    <% if (item.isSold) { %>
+      <p class="sold-notice">This item has already been sold.</p>
+    <% } else { %>
+      <div class="actions">
+        <button class="btn btn-secondary" onclick="addToCart('<%= item.id %>')">Add to cart</button>
+        <button class="btn btn-primary" onclick="buyNow('<%= item.id %>')">Buy now</button>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

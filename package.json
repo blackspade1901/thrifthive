@@ -1,0 +1,20 @@
+{
+  "name": "thrifthive-mysql",
+  "version": "1.0.0",
+  "description": "Simple thrift store e-commerce app — Node, Express, MySQL, EJS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

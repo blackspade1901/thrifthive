@@ -1,0 +1,48 @@
+<%- include('partials/header') %>
+
+<h1>Browse thrift finds</h1>
+
+<form class="filters" method="GET" action="/">
+  <input type="text" name="search" placeholder="Search items..." value="<%= search %>" />
+
+  <select name="category">
+    <option value="">All categories</option>
+    <option value="clothing" <%= category === 'clothing' ? 'selected' : '' %>>Clothing</option>
+    <option value="books" <%= category === 'books' ? 'selected' : '' %>>Books</option>
+    <option value="furniture" <%= category === 'furniture' ? 'selected' : '' %>>Furniture</option>
+    <option value="electronics" <%= category === 'electronics' ? 'selected' : '' %>>Electronics</option>
+    <option value="decor" <%= category === 'decor' ? 'selected' : '' %>>Decor</option>
+  </select>
+
+  <select name="sort">
+    <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest first</option>
+    <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+    <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+  </select>
+
+  <button type="submit" class="btn">Apply</button>
+</form>
+
+<% if (items.length === 0) { %>
+  <p class="empty-message">No items match those filters yet.</p>
+<% } else { %>
+  <div class="grid">
+    <% items.forEach(item => { %>
+      <div class="card">
+        <a href="/items/<%= item.id %>">
+          <img src="<%= item.imageUrl %>" alt="<%= item.title %>" />
+          <div class="card-body">
+            <h3><%= item.title %></h3>
+            <p class="meta"><%= item.category %> · <%= item.condition %></p>
+            <p class="price"><%= item.isSold ? 'Sold' : '$' + item.price %></p>
+          </div>
+        </a>
+        <% if (!item.isSold) { %>
+          <button class="btn btn-small" onclick="addToCart('<%= item.id %>')">Add to cart</button>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>
