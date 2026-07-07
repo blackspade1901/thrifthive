@@ -1,9 +1,9 @@
 <%- include('partials/header') %>
 
-<h1>Your cart</h1>
+<h1><i class="fas fa-shopping-bag"></i> Your cart</h1>
 
 <div id="cart-empty-message" class="empty-message" style="display: none;">
-  Your cart is empty. <a href="/">Go find something worth saving.</a>
+  <i class="fas fa-inbox"></i> Your cart is empty. <a href="/">Go find something worth saving.</a>
 </div>
 
 <div id="order-confirmation" style="display: none;"></div>
@@ -18,26 +18,26 @@
     </div>
 
     <form id="checkout-form">
-      <label>Full name
+      <label><i class="fas fa-user"></i> Full name
         <input type="text" name="buyerName" required />
       </label>
-      <label>Email
+      <label><i class="fas fa-envelope"></i> Email
         <input type="email" name="buyerEmail" required />
       </label>
-      <label>Shipping address
+      <label><i class="fas fa-map-pin"></i> Shipping address
         <textarea name="shippingAddress" rows="3" required></textarea>
       </label>
-      <label>Payment method
+      <label><i class="fas fa-credit-card"></i> Payment method
         <select name="paymentMethod">
-          <option value="card">Card</option>
-          <option value="paypal">PayPal</option>
-          <option value="cash_on_delivery">Cash on delivery</option>
+          <option value="card">💳 Card</option>
+          <option value="paypal">🅿️ PayPal</option>
+          <option value="cash_on_delivery">💵 Cash on delivery</option>
         </select>
       </label>
 
       <p id="checkout-error" class="error-message" style="display: none;"></p>
 
-      <button type="submit" class="btn btn-primary">Place order</button>
+      <button type="submit" class="btn btn-primary"><i class="fas fa-check-circle"></i> Place order</button>
     </form>
   </div>
 </div>
